@@ -139,6 +139,9 @@ def set_exact(frame: Frame, value_id: str, expected: float) -> None:
     field.press("Enter")
     actual = number(display.inner_text())
     assert actual == expected, f"{value_id}: zadané {expected}, zobrazené {actual}"
+    # Po potvrdení sa karta znovu rozloží; pred kontrolným klikom treba číslo
+    # opäť dostať do záberu rovnako ako pri prvom otvorení editora.
+    display.scroll_into_view_if_needed()
     display.click()
     reopened = number(display.locator("input").input_value())
     assert reopened == expected, f"{value_id}: po opätovnom otvorení {reopened}, čakalo sa {expected}"
