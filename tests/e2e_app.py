@@ -149,7 +149,12 @@ def set_exact(frame: Frame, value_id: str, expected: float) -> None:
 
 
 def click(frame: Frame, selector: str) -> None:
-    frame.locator(selector).click()
+    # Prepínače sú lokálne tlačidlá bez navigácie. Playwright vie po úspešnom
+    # kliknutí uviaznuť pri čakaní na nesúvisiacu naplánovanú navigáciu.
+    control = frame.locator(selector)
+    control.click(no_wait_after=True)
+    assert control.get_attribute("aria-checked") == "true", \
+        f"Prepínač {selector} sa po kliknutí nezvolil."
 
 
 def desktop_contract(page: Page, url: str, direct: bool) -> dict[str, object]:
