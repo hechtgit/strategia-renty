@@ -136,7 +136,9 @@ def set_exact(frame: Frame, value_id: str, expected: float) -> None:
     display.click()
     field = display.locator("input")
     field.fill(str(expected).replace(".", ","))
-    field.press("Enter")
+    # Enter mení iba lokálnu hodnotu. Nečakáme na nesúvisiacu navigáciu,
+    # rovnako ako pri kliknutí na prepínač nižšie.
+    field.press("Enter", no_wait_after=True)
     actual = number(display.inner_text())
     assert actual == expected, f"{value_id}: zadané {expected}, zobrazené {actual}"
     # Po potvrdení sa karta znovu rozloží; pred kontrolným klikom treba číslo
@@ -145,7 +147,7 @@ def set_exact(frame: Frame, value_id: str, expected: float) -> None:
     display.click()
     reopened = number(display.locator("input").input_value())
     assert reopened == expected, f"{value_id}: po opätovnom otvorení {reopened}, čakalo sa {expected}"
-    display.locator("input").press("Escape")
+    display.locator("input").press("Escape", no_wait_after=True)
 
 
 def click(frame: Frame, selector: str) -> None:
